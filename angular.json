@@ -3,19 +3,9 @@
   "version": 1,
   "newProjectRoot": "projects",
   "projects": {
-    "formApp": {
+    "Debut": {
       "projectType": "application",
-      "schematics": {
-        "@schematics/angular:component": {
-          "standalone": false
-        },
-        "@schematics/angular:directive": {
-          "standalone": false
-        },
-        "@schematics/angular:pipe": {
-          "standalone": false
-        }
-      },
+      "schematics": {},
       "root": "",
       "sourceRoot": "src",
       "prefix": "app",
@@ -23,7 +13,7 @@
         "build": {
           "builder": "@angular-devkit/build-angular:application",
           "options": {
-            "outputPath": "dist/form-app",
+            "outputPath": "dist/debut",
             "index": "src/index.html",
             "browser": "src/main.ts",
             "polyfills": [
@@ -37,8 +27,7 @@
               }
             ],
             "styles": [
-              "src/styles.css",
-              "src/pico.min.css"
+              "src/styles.css"
             ],
             "scripts": []
           },
@@ -70,10 +59,10 @@
           "builder": "@angular-devkit/build-angular:dev-server",
           "configurations": {
             "production": {
-              "buildTarget": "formApp:build:production"
+              "buildTarget": "Debut:build:production"
             },
             "development": {
-              "buildTarget": "formApp:build:development"
+              "buildTarget": "Debut:build:development"
             }
           },
           "defaultConfiguration": "development"
