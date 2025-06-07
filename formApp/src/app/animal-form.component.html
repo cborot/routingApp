@@ -1,7 +1,15 @@
 <p>{{ model | json }}</p>
 <form #animalForm="ngForm" (ngSubmit)="surEnvoi()" [hidden]="estEnvoye">
+    <label for="phone">Téléphone du propriétaire</label>
+    <input type="text" name="phone" id="phone" [(ngModel)]="model.phone" #phone="ngModel" required
+        phoneValidator="/^\+33\d{9}$/" />
+    @if (phone.hasError('phoneValidator')) {
+    <div class="alert-msg">Format invalide. Exemple : +33645789629</div>
+    }
+
     <label for="nom">Nom</label>
-    <input type="text" name="nom" id="nom"  [(ngModel)]="model.name" #nom="ngModel" minlength="3" maxlength="105" pattern="[a-zA-Z ]+" required />
+    <input type="text" name="nom" id="nom" [(ngModel)]="model.name" #nom="ngModel" minlength="3" maxlength="105"
+        pattern="[a-zA-Z ]+" required />
     <!--div *ngIf="model.name.length === 0" class="alert-msg">
         Le nom de l'animal est obligatoire
     </div-->
@@ -30,12 +38,6 @@
     <select name="regime" id="regime" required [(ngModel)]="model.regime" #regime="ngModel">
         <option *ngFor="let reg of regimes" [value]="reg">{{reg}}</option>
     </select>
-
-    <label for="phone">Téléphone du propriétaire</label>
-    <input type="text" name="phone" id="phone" [(ngModel)]="model.phone" #phone="ngModel" required phoneValidator="/^\+33\d{9}$/"/>
-    @if (phone.hasError('phoneValidator')) {
-    <div class="alert-msg">Format invalide. Exemple : +33645789629</div>
-    }
 
     <button type="button" (click)="log(animalForm)">Log</button>
     <button type="submit" [disabled]="animalForm.invalid">Envoyer</button>
