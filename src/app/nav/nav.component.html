@@ -1,0 +1,16 @@
+<nav>
+  <ul>
+    <li>
+      <a routerLink="/">Accueil</a>
+    </li>
+  </ul>
+  <ul>
+    <li>
+      <a routerLink="/utilisateurs">Utilisateurs</a>
+    </li>
+    <li>
+      <button *ngIf="!(auth.estAuth$ | async)" (click)="auth.connexion()">Connexion</button>
+      <button *ngIf="auth.estAuth$ | async" (click)="auth.deconnexion();">Déconnexion</button>
+    </li>
+  </ul>
+</nav>

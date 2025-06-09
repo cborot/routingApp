@@ -1,0 +1,7 @@
+<div class="grid" style="grid-template-columns: 1fr 1fr">
+  <article *ngFor="let user of users.users$ | async" style="text-align: center;">
+    <header>{{ user.firstName }} {{ user.lastName }}</header>
+    <img [src]="user.image" alt="photo de {{ user.firstName }}" width="250px"/>
+    <footer>{{ user.company.title }} à {{ user.company.name }}</footer>
+  </article>
+</div>

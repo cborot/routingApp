@@ -35,25 +35,5 @@ e2e/*.map
 # System Files
 .DS_Store/
 
-index.html
-index.php
-package.json
-package-lock.json
-testcss.css
-testcss.html
-angular-basics/
-css/
-directives/
-directives-2/
-directives-zoo/
-#event-binding-1/
-hooks-1/
-hooks-2/
-js-exercice1/
-js-exercice-forms/
-live-ala-1/
-my-firt-app/
-prj-tool/
-property-binding/
-services/
-sty-modules/
+app-*/
+main-*.ts
